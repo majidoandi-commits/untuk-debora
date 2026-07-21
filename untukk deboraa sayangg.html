@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Debora ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#081229;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Bintang */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.2;}
+}
+
+/* Hati */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100vh);
+    }
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+/* Amplop */
+.envelope{
+    width:220px;
+    height:150px;
+    background:#ff5f8f;
+    position:relative;
+    cursor:pointer;
+    border-radius:0 0 10px 10px;
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    top:-75px;
+    left:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-bottom:75px solid #ff7ca6;
+}
+
+.text{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:60px;
+    color:white;
+    font-weight:bold;
+}
+
+/* Surat */
+.card{
+    display:none;
+    position:absolute;
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(8px);
+    padding:25px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+    animation:show .8s;
+}
+
+@keyframes show{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+h1{
+    color:#ff8fb1;
+    margin-bottom:15px;
+}
+
+p{
+    line-height:1.8;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+}
+</style>
+
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openLetter()">
+<div class="text">💌 bukaa sayang</div>
+</div>
+
+<div class="card" id="card">
+
+<h1>Untuk Deboraa ❤️</h1>
+
+<p>
+Deboraa... 💗<br><br>
+
+Makasihh banyakk yahh so selalu ada for Kaliboo. Makasih juga so btmg sampe Kaliboo bisa masuk kuliah. 🥹
+
+Makase banya nehh so boleh trima pa Kaliboo sampe skarang inii. Kaliboo senangg skali sama sama dg debora. ❤️
+
+Teruss deng Kaliboo nehh sayangg...
+
+<b>I LOVE YOUU MOREE SAYANGKUUU BBOU DOMBAA 💗🫶</b>
+
+</p>
+
+<button onclick="location.reload()">Tutup ❤️</button>
+
+</div>
+
+<script>
+
+// buka surat
+function openLetter(){
+document.querySelector(".envelope").style.display="none";
+document.getElementById("card").style.display="block";
+document.getElementById("music").play();
+}
+
+// buat bintang
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.animationDelay=Math.random()*2+"s";
+document.body.appendChild(star);
+}
+
+// buat hati
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},250);
+
+</script>
+
+</body>
+</html>
